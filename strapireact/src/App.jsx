@@ -1,16 +1,25 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
+import { getAllArticles } from './api/strapi-service/StrapiQueries'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  
+  const { data, error, isLoading } = useQuery({
+    queryKey: ['articles'], 
+    queryFn: getAllArticles,
+  })
+  
   return (
     <>
-    <div>
-      <h1>hello</h1>
-      </div>
-      </>
+    <h1>Raw JSON response</h1>
+    <pre>
+      <code>
+        {JSON.stringify(data, null, 2)}
+      </code>
+    </pre>
+    </>
   )
 }
 
